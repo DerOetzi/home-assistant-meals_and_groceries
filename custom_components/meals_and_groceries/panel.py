@@ -4,7 +4,6 @@ import os
 from pathlib import Path
 
 from aiohttp import web
-
 from homeassistant.components.frontend import async_remove_panel
 from homeassistant.components.http import HomeAssistantView
 from homeassistant.components.panel_custom import async_register_panel

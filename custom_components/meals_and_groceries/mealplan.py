@@ -85,8 +85,8 @@ async def async_handle_midnight_reset(hass: HomeAssistant, now: datetime) -> Non
 __all__ = [
     "SET_DAY_MEAL_SCHEMA",
     "async_get_weekday_labels",
-    "day_label",
-    "async_set_day_meal",
-    "async_handle_set_day_meal",
     "async_handle_midnight_reset",
+    "async_handle_set_day_meal",
+    "async_set_day_meal",
+    "day_label",
 ]
