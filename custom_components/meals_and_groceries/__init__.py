@@ -5,14 +5,14 @@ from datetime import datetime
 
 import voluptuous as vol
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import HomeAssistant, ServiceCall
+from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.event import async_track_time_change
 from homeassistant.helpers.storage import Store
 
-from . import panel, websocket_api
+from . import panel, services, websocket_api
 from .barcode import SCAN_BARCODE_SCHEMA, async_handle_scan_barcode
 from .const import (
     DOMAIN,
@@ -22,10 +22,14 @@ from .const import (
     PANEL_TAB_SHOPPINGLIST,
     PANEL_TABS,
     PLATFORMS,
+    SERVICE_ADD_DISH,
+    SERVICE_ADD_PRODUCT,
+    SERVICE_GET_CATALOG,
     SERVICE_SCAN_BARCODE,
     SERVICE_SELECT_PANEL_TAB,
     SERVICE_SELECT_SHOPPING_LIST,
     SERVICE_SET_DAY_MEAL,
+    SERVICE_UPDATE_DISH,
     STORAGE_VERSION,
     SUBENTRY_TYPE_SHOPPING_LIST,
 )
@@ -101,6 +105,21 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         _handle_select_panel_tab,
         schema=SELECT_PANEL_TAB_SCHEMA,
     )
+
+    _catalog_services = (
+        (SERVICE_GET_CATALOG, services.async_handle_get_catalog, services.GET_CATALOG_SCHEMA, SupportsResponse.ONLY),
+        (SERVICE_ADD_PRODUCT, services.async_handle_add_product, services.ADD_PRODUCT_SCHEMA, SupportsResponse.OPTIONAL),
+        (SERVICE_ADD_DISH, services.async_handle_add_dish, services.ADD_DISH_SCHEMA, SupportsResponse.OPTIONAL),
+        (SERVICE_UPDATE_DISH, services.async_handle_update_dish, services.UPDATE_DISH_SCHEMA, SupportsResponse.OPTIONAL),
+    )
+    for service, handler, schema, supports_response in _catalog_services:
+
+        async def _handle(call: ServiceCall, _handler=handler):
+            return await _handler(hass, call)
+
+        hass.services.async_register(
+            DOMAIN, service, _handle, schema=schema, supports_response=supports_response
+        )
 
     midnight_unsub = async_track_time_change(
         hass, _handle_midnight, hour=0, minute=10, second=0
@@ -193,6 +212,13 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         hass.services.async_remove(DOMAIN, SERVICE_SET_DAY_MEAL)
         hass.services.async_remove(DOMAIN, SERVICE_SELECT_SHOPPING_LIST)
         hass.services.async_remove(DOMAIN, SERVICE_SELECT_PANEL_TAB)
+        for service in (
+            SERVICE_GET_CATALOG,
+            SERVICE_ADD_PRODUCT,
+            SERVICE_ADD_DISH,
+            SERVICE_UPDATE_DISH,
+        ):
+            hass.services.async_remove(DOMAIN, service)
         hass.data[DOMAIN].pop(GLOBAL_DATA_KEY, None)
         for subentry_id in list(entry.subentries):
             hass.data[DOMAIN].pop(subentry_id, None)

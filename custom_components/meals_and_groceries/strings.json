@@ -74,6 +74,81 @@
           "description": "Welcher Alltags-Tab angezeigt werden soll."
         }
       }
+    },
+    "get_catalog": {
+      "name": "Katalog abrufen",
+      "description": "Liefert Einkaufslisten mit Kategorien, alle Produkte und alle Gerichte als Antwort.",
+      "fields": {}
+    },
+    "add_product": {
+      "name": "Produkt anlegen",
+      "description": "Legt ein Produkt an. Existiert in der Liste schon eines mit gleichem Namen, wird dieses zurückgegeben.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Name des Produkts."
+        },
+        "store": {
+          "name": "Einkaufsliste",
+          "description": "Name oder Subentry-ID der Einkaufsliste (Laden)."
+        },
+        "category": {
+          "name": "Kategorie",
+          "description": "Name oder ID einer Kategorie dieser Einkaufsliste."
+        }
+      }
+    },
+    "add_dish": {
+      "name": "Gericht anlegen",
+      "description": "Legt ein Gericht an. Zutaten als Produktnamen oder -IDs; unbekannte Namen brechen ab.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Name des Gerichts."
+        },
+        "kind": {
+          "name": "Art",
+          "description": "Art des Eintrags."
+        },
+        "notes": {
+          "name": "Notizen",
+          "description": "Freie Notizen zum Gericht."
+        },
+        "ingredients": {
+          "name": "Zutaten",
+          "description": "Produktnamen oder -IDs."
+        }
+      }
+    },
+    "update_dish": {
+      "name": "Gericht ändern",
+      "description": "Ändert Name, Art oder Notizen eines Gerichts und ergänzt oder entfernt Zutaten.",
+      "fields": {
+        "dish": {
+          "name": "Gericht",
+          "description": "Name oder ID des Gerichts."
+        },
+        "name": {
+          "name": "Neuer Name",
+          "description": "Neuer Name des Gerichts."
+        },
+        "kind": {
+          "name": "Art",
+          "description": "Neue Art des Eintrags."
+        },
+        "notes": {
+          "name": "Notizen",
+          "description": "Neue Notizen; leer zum Löschen."
+        },
+        "add_ingredients": {
+          "name": "Zutaten ergänzen",
+          "description": "Produktnamen oder -IDs, die hinzukommen."
+        },
+        "remove_ingredients": {
+          "name": "Zutaten entfernen",
+          "description": "Produktnamen oder -IDs, die wegfallen."
+        }
+      }
     }
   },
   "entity": {
@@ -100,6 +175,14 @@
       "options": {
         "mealplan": "Wochenplan",
         "shoppinglist": "Einkaufsliste"
+      }
+    },
+    "dish_kind": {
+      "options": {
+        "dish": "Gericht",
+        "restaurant": "Restaurant",
+        "away": "Auswärts",
+        "other": "Sonstiges"
       }
     }
   }

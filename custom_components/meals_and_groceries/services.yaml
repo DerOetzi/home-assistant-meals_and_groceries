@@ -45,3 +45,90 @@ select_panel_tab:
             - mealplan
             - shoppinglist
           translation_key: panel_tab
+
+get_catalog:
+
+add_product:
+  fields:
+    name:
+      required: true
+      example: "Zwiebel"
+      selector:
+        text:
+    store:
+      required: true
+      example: "Rewe"
+      selector:
+        text:
+    category:
+      required: false
+      example: "Obst & Gemüse"
+      selector:
+        text:
+
+add_dish:
+  fields:
+    name:
+      required: true
+      example: "Schweinebraten mit Kloß"
+      selector:
+        text:
+    kind:
+      required: false
+      default: dish
+      selector:
+        select:
+          options:
+            - dish
+            - restaurant
+            - away
+            - other
+          translation_key: dish_kind
+    notes:
+      required: false
+      selector:
+        text:
+          multiline: true
+    ingredients:
+      required: false
+      example: '["Zwiebel", "Suppengemüse"]'
+      selector:
+        text:
+          multiple: true
+
+update_dish:
+  fields:
+    dish:
+      required: true
+      example: "Schweinebraten mit Kloß"
+      selector:
+        text:
+    name:
+      required: false
+      selector:
+        text:
+    kind:
+      required: false
+      selector:
+        select:
+          options:
+            - dish
+            - restaurant
+            - away
+            - other
+          translation_key: dish_kind
+    notes:
+      required: false
+      selector:
+        text:
+          multiline: true
+    add_ingredients:
+      required: false
+      selector:
+        text:
+          multiple: true
+    remove_ingredients:
+      required: false
+      selector:
+        text:
+          multiple: true

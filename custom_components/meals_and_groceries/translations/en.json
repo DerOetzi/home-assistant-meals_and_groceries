@@ -74,6 +74,81 @@
           "description": "Which daily tab to show."
         }
       }
+    },
+    "get_catalog": {
+      "name": "Get catalog",
+      "description": "Returns shopping lists with categories, all products and all dishes as response.",
+      "fields": {}
+    },
+    "add_product": {
+      "name": "Add product",
+      "description": "Creates a product. If the list already has one with the same name, that one is returned.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Product name."
+        },
+        "store": {
+          "name": "Shopping list",
+          "description": "Name or subentry id of the shopping list (store)."
+        },
+        "category": {
+          "name": "Category",
+          "description": "Name or id of a category of this shopping list."
+        }
+      }
+    },
+    "add_dish": {
+      "name": "Add dish",
+      "description": "Creates a dish. Ingredients as product names or ids; unknown names abort.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Dish name."
+        },
+        "kind": {
+          "name": "Kind",
+          "description": "Kind of entry."
+        },
+        "notes": {
+          "name": "Notes",
+          "description": "Free-form notes for the dish."
+        },
+        "ingredients": {
+          "name": "Ingredients",
+          "description": "Product names or ids."
+        }
+      }
+    },
+    "update_dish": {
+      "name": "Update dish",
+      "description": "Changes name, kind or notes of a dish and adds or removes ingredients.",
+      "fields": {
+        "dish": {
+          "name": "Dish",
+          "description": "Name or id of the dish."
+        },
+        "name": {
+          "name": "New name",
+          "description": "New dish name."
+        },
+        "kind": {
+          "name": "Kind",
+          "description": "New kind of entry."
+        },
+        "notes": {
+          "name": "Notes",
+          "description": "New notes; empty to clear."
+        },
+        "add_ingredients": {
+          "name": "Add ingredients",
+          "description": "Product names or ids to add."
+        },
+        "remove_ingredients": {
+          "name": "Remove ingredients",
+          "description": "Product names or ids to remove."
+        }
+      }
     }
   },
   "entity": {
@@ -100,6 +175,14 @@
       "options": {
         "mealplan": "Meal plan",
         "shoppinglist": "Shopping list"
+      }
+    },
+    "dish_kind": {
+      "options": {
+        "dish": "Dish",
+        "restaurant": "Restaurant",
+        "away": "Eating out",
+        "other": "Other"
       }
     }
   }
